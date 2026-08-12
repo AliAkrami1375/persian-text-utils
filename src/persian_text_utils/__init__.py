@@ -1,6 +1,7 @@
 """persian-text-utils — ابزارهای سبک پردازش و نرمال‌سازی متن فارسی."""
 
 from .characters import normalize_characters
+from .diacritics import remove_diacritics
 from .digits import to_english_digits, to_persian_digits
 from .punctuation import normalize_punctuation
 from .spacing import fix_zwnj, normalize_whitespace
@@ -13,6 +14,7 @@ __all__ = [
     "normalize_characters",
     "normalize_punctuation",
     "normalize_whitespace",
+    "remove_diacritics",
     "to_english_digits",
     "to_persian_digits",
 ]
