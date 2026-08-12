@@ -4,6 +4,7 @@ from .characters import normalize_characters
 from .diacritics import remove_diacritics
 from .digits import to_english_digits, to_persian_digits
 from .normalizer import normalize
+from .num2words import number_to_words
 from .punctuation import normalize_punctuation
 from .spacing import fix_zwnj, normalize_whitespace
 from .tokenize import sentence_split, word_tokenize
@@ -17,6 +18,7 @@ __all__ = [
     "normalize_characters",
     "normalize_punctuation",
     "normalize_whitespace",
+    "number_to_words",
     "remove_diacritics",
     "sentence_split",
     "to_english_digits",
