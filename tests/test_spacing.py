@@ -1,5 +1,7 @@
+import pytest
+
 from persian_text_utils import fix_zwnj, normalize_whitespace
-from persian_text_utils.spacing import ZWNJ, ZWSP
+from persian_text_utils.spacing import NON_LEFT_JOINING, ZWNJ, ZWSP
 
 
 def test_mi_prefix_gets_zwnj():
@@ -25,6 +27,47 @@ def test_word_ending_in_mi_is_not_treated_as_prefix():
 def test_already_correct_text_is_unchanged():
     text = f"می{ZWNJ}روم"
     assert fix_zwnj(text) == text
+
+
+# --- حروف غیرچسبان -----------------------------------------------------------
+# بعد از این حروف نیم‌فاصله اثر بصری ندارد، پس نباید اضافه شود.
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("بندر ها", "بندرها"),  # ر
+        ("دانشجو ها", "دانشجوها"),  # و
+        ("مداد ها", "مدادها"),  # د
+        ("مرز ها", "مرزها"),  # ز
+        ("کژ ها", "کژها"),  # ژ
+        ("استاد ها", "استادها"),  # د
+        ("غذا ها", "غذاها"),  # ا
+    ],
+)
+def test_no_zwnj_after_non_left_joining_letters(text, expected):
+    assert fix_zwnj(text) == expected
+
+
+def test_existing_redundant_zwnj_is_removed():
+    assert fix_zwnj(f"بندر{ZWNJ}ها") == "بندرها"
+
+
+def test_comparative_suffix_after_non_joining_letter():
+    assert fix_zwnj("دور تر") == "دورتر"
+
+
+def test_joining_letters_still_get_zwnj():
+    assert fix_zwnj("خانه ها") == f"خانه{ZWNJ}ها"
+    assert fix_zwnj("کتاب های من") == f"کتاب{ZWNJ}های من"
+
+
+def test_every_listed_letter_is_treated_as_non_joining():
+    for letter in NON_LEFT_JOINING:
+        assert fix_zwnj(f"با{letter} ها") == f"با{letter}ها"
+
+
+# --- فاصله‌ها ----------------------------------------------------------------
 
 
 def test_collapses_repeated_spaces():
