@@ -21,6 +21,9 @@ classifiers = [
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 
+[project.scripts]
+ptu = "persian_text_utils.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
