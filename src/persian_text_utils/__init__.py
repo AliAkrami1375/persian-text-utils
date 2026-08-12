@@ -2,7 +2,7 @@
 
 from .characters import normalize_characters
 from .digits import to_english_digits, to_persian_digits
-from .spacing import fix_zwnj
+from .spacing import fix_zwnj, normalize_whitespace
 
 __version__ = "0.1.0"
 
@@ -10,6 +10,7 @@ __all__ = [
     "__version__",
     "fix_zwnj",
     "normalize_characters",
+    "normalize_whitespace",
     "to_english_digits",
     "to_persian_digits",
 ]
