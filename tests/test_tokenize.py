@@ -1,4 +1,4 @@
-from persian_text_utils import word_tokenize
+from persian_text_utils import sentence_split, word_tokenize
 from persian_text_utils.spacing import ZWNJ
 
 
@@ -24,3 +24,27 @@ def test_empty_text_gives_empty_list():
 
 def test_only_punctuation_gives_empty_list():
     assert word_tokenize("!!!،،،") == []
+
+
+def test_splits_sentences():
+    assert sentence_split("سلام. حالت چطور؟ خوبم!") == [
+        "سلام.",
+        "حالت چطور؟",
+        "خوبم!",
+    ]
+
+
+def test_decimal_number_does_not_split():
+    assert sentence_split("عدد 3.14 است.") == ["عدد 3.14 است."]
+
+
+def test_newline_starts_new_sentence():
+    assert sentence_split("خط اول\nخط دوم") == ["خط اول", "خط دوم"]
+
+
+def test_empty_text_gives_no_sentences():
+    assert sentence_split("   ") == []
+
+
+def test_sentence_without_final_punctuation():
+    assert sentence_split("یک جمله بدون نقطه") == ["یک جمله بدون نقطه"]

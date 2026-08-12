@@ -11,6 +11,12 @@ _WORD_CHAR = r"[\wً-ْٰ]"
 # کلمه = دنباله‌ای از حروف که ممکن است با نیم‌فاصله به هم وصل شده باشند
 _WORD_RE = re.compile(rf"{_WORD_CHAR}+(?:{ZWNJ}{_WORD_CHAR}+)*")
 
+SENTENCE_ENDINGS = ".!?؟…"
+
+# فقط وقتی می‌شکنیم که بعد از علامت پایانی فاصله یا خط جدید باشد؛ این‌طور
+# اعداد اعشاری مثل «۳.۱۴» سالم می‌مانند.
+_SENTENCE_RE = re.compile(rf"(?<=[{re.escape(SENTENCE_ENDINGS)}])\s+|\n+")
+
 
 def word_tokenize(text: str) -> list:
     """متن را به فهرست کلمات تقسیم می‌کند.
@@ -22,3 +28,15 @@ def word_tokenize(text: str) -> list:
     ['سلام', 'دنیا']
     """
     return _WORD_RE.findall(text)
+
+
+def sentence_split(text: str) -> list:
+    """متن را به فهرست جمله‌ها تقسیم می‌کند.
+
+    >>> sentence_split("سلام. حالت چطور؟")
+    ['سلام.', 'حالت چطور؟']
+    """
+    text = text.strip()
+    if not text:
+        return []
+    return [part.strip() for part in _SENTENCE_RE.split(text) if part.strip()]
