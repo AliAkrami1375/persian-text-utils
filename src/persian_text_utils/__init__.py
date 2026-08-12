@@ -6,6 +6,7 @@ from .digits import to_english_digits, to_persian_digits
 from .normalizer import normalize
 from .punctuation import normalize_punctuation
 from .spacing import fix_zwnj, normalize_whitespace
+from .tokenize import word_tokenize
 
 __version__ = "0.1.0"
 
@@ -19,4 +20,5 @@ __all__ = [
     "remove_diacritics",
     "to_english_digits",
     "to_persian_digits",
+    "word_tokenize",
 ]
